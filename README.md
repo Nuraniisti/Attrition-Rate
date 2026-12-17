@@ -1,6 +1,7 @@
 # Laporan Project Attrition Rate Jaya Jaya Maju
+link dashboard (looker studio) : https://datastudio.google.com/reporting/e732cbcf-2ebc-4703-9636-380a32e41ceb
 
-## Domain Proyek
+## Project Overview
 Jaya Jaya Maju merupakan perusahaan multinasional di bidang edutech yang memiliki banyak karyawan tersebar di berbagai divisi dan peran pekerjaan. Salah satu tantangan utama dalam pengelolaan sumber daya manusia (Human Resources) adalah tingginya tingkat attrition (rasio karyawan yang keluar dibandingkan dengan total karyawan). Tingginya angka keluarnya karyawan dapat mengganggu keberlangsungan operasional, menurunkan produktivitas tim, serta meningkatkan biaya rekrutmen dan pelatihan karyawan baru.
 
 Mengapa Masalah Ini Harus Diselesaikan?
