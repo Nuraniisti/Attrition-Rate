@@ -34,42 +34,43 @@ Dataset yang digunakan adalah employee_data.csv yang memuat data kepegawaian Jay
 
 
 ###TIPE DATA & MISSING VALUES###
-                            Dtype  Non-Null  Missing  Missing (%)  \
-EmployeeId                  int64      1470        0         0.00   
-Age                         int64      1470        0         0.00   
-Attrition                 float64      1058      412        28.03   
-BusinessTravel             object      1470        0         0.00   
-DailyRate                   int64      1470        0         0.00   
-Department                 object      1470        0         0.00   
-DistanceFromHome            int64      1470        0         0.00   
-Education                   int64      1470        0         0.00   
-EducationField             object      1470        0         0.00   
-EmployeeCount               int64      1470        0         0.00   
-EnvironmentSatisfaction     int64      1470        0         0.00   
-Gender                     object      1470        0         0.00   
-HourlyRate                  int64      1470        0         0.00   
-JobInvolvement              int64      1470        0         0.00   
-JobLevel                    int64      1470        0         0.00   
-JobRole                    object      1470        0         0.00   
-JobSatisfaction             int64      1470        0         0.00   
-MaritalStatus              object      1470        0         0.00   
-MonthlyIncome               int64      1470        0         0.00   
-MonthlyRate                 int64      1470        0         0.00   
-NumCompaniesWorked          int64      1470        0         0.00   
-Over18                     object      1470        0         0.00   
-OverTime                   object      1470        0         0.00   
-PercentSalaryHike           int64      1470        0         0.00   
-PerformanceRating           int64      1470        0         0.00   
-RelationshipSatisfaction    int64      1470        0         0.00   
-StandardHours               int64      1470        0         0.00   
-StockOptionLevel            int64      1470        0         0.00   
-TotalWorkingYears           int64      1470        0         0.00   
-TrainingTimesLastYear       int64      1470        0         0.00   
-WorkLifeBalance             int64      1470        0         0.00   
-YearsAtCompany              int64      1470        0         0.00   
-YearsInCurrentRole          int64      1470        0         0.00   
-YearsSinceLastPromotion     int64      1470        0         0.00   
-YearsWithCurrManager        int64      1470        0         0.00   
+| No. | Variabel | Tipe Data | Non-Null | Missing | Missing (%) |
+|:---:|---|:---:|---:|---:|---:|
+| 1 | EmployeeId | int64 | 1.470 | 0 | 0,00 |
+| 2 | Age | int64 | 1.470 | 0 | 0,00 |
+| 3 | Attrition | float64 | 1.058 | 412 | 28,03 |
+| 4 | BusinessTravel | object | 1.470 | 0 | 0,00 |
+| 5 | DailyRate | int64 | 1.470 | 0 | 0,00 |
+| 6 | Department | object | 1.470 | 0 | 0,00 |
+| 7 | DistanceFromHome | int64 | 1.470 | 0 | 0,00 |
+| 8 | Education | int64 | 1.470 | 0 | 0,00 |
+| 9 | EducationField | object | 1.470 | 0 | 0,00 |
+| 10 | EmployeeCount | int64 | 1.470 | 0 | 0,00 |
+| 11 | EnvironmentSatisfaction | int64 | 1.470 | 0 | 0,00 |
+| 12 | Gender | object | 1.470 | 0 | 0,00 |
+| 13 | HourlyRate | int64 | 1.470 | 0 | 0,00 |
+| 14 | JobInvolvement | int64 | 1.470 | 0 | 0,00 |
+| 15 | JobLevel | int64 | 1.470 | 0 | 0,00 |
+| 16 | JobRole | object | 1.470 | 0 | 0,00 |
+| 17 | JobSatisfaction | int64 | 1.470 | 0 | 0,00 |
+| 18 | MaritalStatus | object | 1.470 | 0 | 0,00 |
+| 19 | MonthlyIncome | int64 | 1.470 | 0 | 0,00 |
+| 20 | MonthlyRate | int64 | 1.470 | 0 | 0,00 |
+| 21 | NumCompaniesWorked | int64 | 1.470 | 0 | 0,00 |
+| 22 | Over18 | object | 1.470 | 0 | 0,00 |
+| 23 | OverTime | object | 1.470 | 0 | 0,00 |
+| 24 | PercentSalaryHike | int64 | 1.470 | 0 | 0,00 |
+| 25 | PerformanceRating | int64 | 1.470 | 0 | 0,00 |
+| 26 | RelationshipSatisfaction | int64 | 1.470 | 0 | 0,00 |
+| 27 | StandardHours | int64 | 1.470 | 0 | 0,00 |
+| 28 | StockOptionLevel | int64 | 1.470 | 0 | 0,00 |
+| 29 | TotalWorkingYears | int64 | 1.470 | 0 | 0,00 |
+| 30 | TrainingTimesLastYear | int64 | 1.470 | 0 | 0,00 |
+| 31 | WorkLifeBalance | int64 | 1.470 | 0 | 0,00 |
+| 32 | YearsAtCompany | int64 | 1.470 | 0 | 0,00 |
+| 33 | YearsInCurrentRole | int64 | 1.470 | 0 | 0,00 |
+| 34 | YearsSinceLastPromotion | int64 | 1.470 | 0 | 0,00 |
+| 35 | YearsWithCurrManager | int64 | 1.470 | 0 | 0,00 |
 
 
 ### Variabel
@@ -129,19 +130,19 @@ Tahapan persiapan data yang dilakukan dalam proyek ini meliputi:
 Dua algoritma klasifikasi dibandingkan pada data uji (212 sampel: 176 bertahan, 36 keluar), yaitu Logistic Regression dan Random Forest.
 
 ###Perbandingan Metrik Evaluasi pada Data Uji
- Model  Accuracy  Precision  Recall  F1-Score  ROC-AUC
-Logistic Regression    0.7406     0.3733  0.7778    0.5045   0.8038
-      Random Forest    0.8632     0.7692  0.2778    0.4082   0.7950
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Logistic Regression | 0,7406 | 0,3733 | **0,7778** | **0,5045** | **0,8038** |
+| Random Forest | **0,8632** | **0,7692** | 0,2778 | 0,4082 | 0,7950 |
 
 ###Classification Report (Random Forest)
-precision    recall  f1-score   support
-
-Bertahan (0)       0.87      0.98      0.92       176
-  Keluar (1)       0.77      0.28      0.41        36
-
-    accuracy                           0.86       212
-   macro avg       0.82      0.63      0.67       212
-weighted avg       0.85      0.86      0.84       212
+| Kelas | Precision | Recall | F1-Score | Support |
+|---|:---:|:---:|:---:|:---:|
+| Bertahan (0) | 0,87 | 0,98 | 0,92 | 176 |
+| Keluar (1) | 0,77 | 0,28 | 0,41 | 36 |
+| **Accuracy** | | | **0,86** | **212** |
+| **Macro Average** | **0,82** | **0,63** | **0,67** | **212** |
+| **Weighted Average** | **0,85** | **0,86** | **0,84** | **212** |
 
 ##Analisis Hasil Model
 
@@ -151,7 +152,7 @@ weighted avg       0.85      0.86      0.84       212
 ###Top 10 Faktor Paling Berpengaruh terhadap Attrition
 
 Berdasarkan nilai feature importance dari model Random Forest: 
-![Attrition-Rate](./Attrition-Rate/feature_importance_top10/png)
+![image](feature_importance_top10.png)
 
 Faktor teratas yang konsisten muncul baik di uji statistik bivariat maupun feature importance adalah OverTime, MonthlyIncome, Age, DistanceFromHome, dan YearsAtCompany.
 
