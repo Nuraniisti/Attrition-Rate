@@ -33,7 +33,7 @@ Dataset yang digunakan adalah employee_data.csv yang memuat data kepegawaian Jay
 |      1.470       |       35         | 
 
 
-###TIPE DATA & MISSING VALUES###
+### TIPE DATA & MISSING VALUES###
 | No. | Variabel | Tipe Data | Non-Null | Missing | Missing (%) |
 |:---:|---|:---:|---:|---:|---:|
 | 1 | EmployeeId | int64 | 1.470 | 0 | 0,00 |
@@ -93,7 +93,7 @@ Pada tahap awal eksplorasi dan pemeriksaan kualitas data, beberapa kelompok kolo
 - Jumlah bertahan (0): 879 karyawan (83,08%)
 - Terlihat adanya ketidakseimbangan kelas (class imbalance) antara karyawan yang bertahan dan yang keluar.
 
-###Uji Signifikansi Bivariat ($p < 0,05$)
+### Uji Signifikansi Bivariat ($p < 0,05$)
 Untuk memastikan faktor mana yang memiliki hubungan signifikan secara statistik terhadap Attrition, dilakukan uji Chi-Square (untuk variabel kategorikal/ordinal) dan Mann-Whitney U (untuk variabel numerik):
 
 | No. | Uji Statistik | Fitur | p-value | Keterangan (α = 0,05) |
@@ -111,11 +111,11 @@ Untuk memastikan faktor mana yang memiliki hubungan signifikan secara statistik 
 | 11 | Mann-Whitney | `YearsSinceLastPromotion` | 0,08984 | Tidak Signifikan |
 | 12 | Mann-Whitney | `DistanceFromHome` | 0,01345 | Signifikan |
 
-###Insight Statistik:
+### Insight Statistik:
 - Faktor yang sangat signifikan memengaruhi attrition mencakup lembur (OverTime), peran pekerjaan (JobRole), status pernikahan (MaritalStatus), frekuensi perjalanan dinas (BusinessTravel), kepuasan kerja (JobSatisfaction), keseimbangan kerja-hidup (WorkLifeBalance), pendapatan bulanan (MonthlyIncome), usia (Age), masa kerja (YearsAtCompany), dan jarak rumah ke kantor (DistanceFromHome).
 - Sebaliknya, Department ($p = 0,09890$) dan YearsSinceLastPromotion ($p = 0,08984$) tidak menunjukkan hubungan yang signifikan secara statistik pada tingkat kepercayaan 95%.
 
-###Visualisasi EDA
+### Visualisasi EDA
 - eda_utama_jaya_jaya_maju.png: Membandingkan tingkat attrition berdasarkan OverTime, Department, MaritalStatus, dan BusinessTravel terhadap garis rata-rata attrition sebesar 16,9%.
 - eda_jobrole_jaya_jaya_maju.png: Membandingkan tingkat attrition di setiap JobRole.
 
@@ -129,13 +129,13 @@ Tahapan persiapan data yang dilakukan dalam proyek ini meliputi:
 ## Modeling & Evaluation
 Dua algoritma klasifikasi dibandingkan pada data uji (212 sampel: 176 bertahan, 36 keluar), yaitu Logistic Regression dan Random Forest.
 
-###Perbandingan Metrik Evaluasi pada Data Uji
+### Perbandingan Metrik Evaluasi pada Data Uji
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Logistic Regression | 0,7406 | 0,3733 | **0,7778** | **0,5045** | **0,8038** |
 | Random Forest | **0,8632** | **0,7692** | 0,2778 | 0,4082 | 0,7950 |
 
-###Classification Report (Random Forest)
+### Classification Report (Random Forest)
 | Kelas | Precision | Recall | F1-Score | Support |
 |---|:---:|:---:|:---:|:---:|
 | Bertahan (0) | 0,87 | 0,98 | 0,92 | 176 |
@@ -144,31 +144,32 @@ Dua algoritma klasifikasi dibandingkan pada data uji (212 sampel: 176 bertahan, 
 | **Macro Average** | **0,82** | **0,63** | **0,67** | **212** |
 | **Weighted Average** | **0,85** | **0,86** | **0,84** | **212** |
 
-##Analisis Hasil Model
+## Analisis Hasil Model
 
 - Logistic Regression unggul pada metrik Recall (0,7778), F1-Score (0,5045), dan ROC-AUC (0,8038). Dalam konteks bisnis HR untuk mendeteksi dini karyawan yang berisiko resign, recall yang tinggi sangat penting karena meminimalkan false negative (karyawan yang sebenarnya akan keluar tetapi gagal terdeteksi oleh sistem).
 - Random Forest unggul pada Accuracy (0,8632) dan Precision (0,7692), namun memiliki recall kelas keluar yang rendah (0,2778 — hanya mendeteksi sekitar 28% karyawan yang benar-benar keluar). Model ini cenderung konservatif sehingga cocok digunakan jika perusahaan hanya ingin melakukan intervensi pada kandidat dengan keyakinan tinggi.
 
-###Top 10 Faktor Paling Berpengaruh terhadap Attrition
+### Top 10 Faktor Paling Berpengaruh terhadap Attrition
 
 Berdasarkan nilai feature importance dari model Random Forest: 
 ![image](feature_importance_top10.png)
 
 Faktor teratas yang konsisten muncul baik di uji statistik bivariat maupun feature importance adalah OverTime, MonthlyIncome, Age, DistanceFromHome, dan YearsAtCompany.
 
-##Rekomendasi Action Items
+## Rekomendasi Action Items
 
 Untuk menekan angka attrition dari 16,92% ke level yang lebih sehat, berikut beberapa action items berbasis data yang dapat diterapkan oleh Jaya Jaya Maju:
-###Pengendalian Beban Lembur (OverTime) & Peningkatan Work-Life Balance
+
+### Pengendalian Beban Lembur (OverTime) & Peningkatan Work-Life Balance
 - Lakukan audit beban kerja pada tim atau JobRole dengan jam lembur tertinggi.
 - Terapkan batas maksimal lembur bulanan, redistribusi tugas antar anggota tim, atau penambahan tenaga kerja pada divisi yang mengalami bottleneck.
 - Sediakan opsi kompensasi waktu istirahat (time-off in lieu) bagi karyawan yang terpaksa lembur pada proyek kritis.
 
-###Evaluasi Struktur Kompensasi & Insentif (MonthlyIncome & StockOptionLevel)
+### Evaluasi Struktur Kompensasi & Insentif (MonthlyIncome & StockOptionLevel)
 - Lakukan benchmarking gaji secara berkala terhadap standar pasar industri edutech, terutama bagi peran dengan tingkat attrition tinggi dan karyawan berkinerja baik.
 - Pertimbangkan perluasan skema insentif jangka panjang seperti StockOptionLevel, bonus retensi, atau peninjauan kenaikan gaji bertahap bagi karyawan potensial agar lebih kompetitif.
 
-###Program Retensi untuk Karyawan Muda & Masa Kerja Awal (Age, TotalWorkingYears, YearsAtCompany)
+### Program Retensi untuk Karyawan Muda & Masa Kerja Awal (Age, TotalWorkingYears, YearsAtCompany)
 - Perkuat program onboarding, mentoring, dan jalur karier (career pathing) yang jelas bagi karyawan usia muda dan karyawan dengan masa kerja awal (1–3 tahun pertama).
 - Lakukan stay interview rutin setiap 6 bulan untuk mendeteksi ketidakpuasan terkait JobSatisfaction sebelum berujung pada pengunduran diri.
 
