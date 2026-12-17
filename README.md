@@ -1,302 +1,172 @@
-# Laporan Project Predictive Analytics : Heart Disease Classification
+# Laporan Project Attrition Rate Jaya Jaya Maju
 
 ## Domain Proyek
-Penyakit kardiovaskular (CVD) adalah penyebab kematian nomor satu di dunia, menyumbang sekitar 17,9 juta kematian setiap tahun menurut World Health Organization (WHO). Serangan jantung, salah satu manifestasi utama CVD, sering terjadi secara mendadak dan memerlukan deteksi dini untuk mencegah konsekuensi fatal. Faktor risiko seperti usia, tekanan darah, kadar gula darah, serta biomarker seperti CK-MB dan troponin memainkan peran penting dalam diagnosis. Dengan kemajuan machine learning, data klinis dapat digunakan untuk memprediksi risiko serangan jantung secara akurat, mendukung tenaga medis dalam pengambilan keputusan cepat.
+Jaya Jaya Maju merupakan perusahaan multinasional di bidang edutech yang memiliki banyak karyawan tersebar di berbagai divisi dan peran pekerjaan. Salah satu tantangan utama dalam pengelolaan sumber daya manusia (Human Resources) adalah tingginya tingkat attrition (rasio karyawan yang keluar dibandingkan dengan total karyawan). Tingginya angka keluarnya karyawan dapat mengganggu keberlangsungan operasional, menurunkan produktivitas tim, serta meningkatkan biaya rekrutmen dan pelatihan karyawan baru.
 
 Mengapa Masalah Ini Harus Diselesaikan?
-Prediksi dini serangan jantung dapat meningkatkan peluang pasien untuk mendapatkan intervensi medis tepat waktu, mengurangi angka kematian, dan menekan biaya perawatan. Model prediktif berbasis machine learning memungkinkan identifikasi pasien berisiko tinggi secara efisien, terutama di fasilitas kesehatan dengan sumber daya terbatas. Selain itu, model ini dapat memberikan wawasan tentang faktor risiko utama, membantu pencegahan dan edukasi kesehatan.
-
-Referensi :   
-[1] World Health Organization, "Cardiovascular diseases (CVDs)," WHO, 2021. [Online]. Available: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds).      
-[2] N. L. K. A. Arsani, N. P. D. S. Wahyuni, N. N. M. Agustin, and M. Budiawan, “Deteksi Dini dan Pencegahan Penyakit Kardiovaskular,” Proceeding Senadimas Undiksha, vol. 1, no. 1, pp. 663–668, 2022.
+Mengidentifikasi pola dan faktor yang mendorong terjadinya attrition sejak dini membantu manajemen dan tim HR merancang kebijakan retensi yang lebih tepat sasaran, seperti evaluasi beban kerja/lembur, pengembangan karier, serta perbaikan kebijakan kompensasi dan lingkungan kerja. Pendekatan berbasis data memungkinkan perusahaan mengambil keputusan yang lebih objektif dan terukur dibandingkan sekadar reaktif setelah karyawan mengundurkan diri.
 
 
 ## Business Understanding
 Problem Statements
-- Bagaimana cara memprediksi keberadaan serangan jantung (positif/negatif) berdasarkan fitur klinis seperti usia, jenis kelamin, detak jantung, tekanan darah, kadar gula darah, CK-MB, dan troponin?   
-Data klinis kompleks dan memerlukan analisis canggih untuk menghasilkan prediksi yang akurat, yang dapat membantu tenaga medis dalam diagnosis dini.  
-- Bagaimana cara memastikan model prediktif memiliki performa yang optimal, untuk mendukung aplikasi medis?   
-Dalam konteks medis, false negatives (gagal mendeteksi serangan jantung) dapat berakibat fatal, sehingga model harus dioptimalkan untuk recall tinggi tanpa mengorbankan precision.
+- Faktor apa saja yang memengaruhi terjadinya attrition pada karyawan Jaya Jaya Maju berdasarkan karakteristik pekerjaan, kondisi kerja, dan demografi?
+- Bagaimana perbedaan tingkat attrition pada tiap kelompok karyawan (seperti OverTime, Department, Masa Kerja, Pendapatan, dan JobRole) dibandingkan rata-rata attrition perusahaan?
+- Bagaimana menyusun alur analisis dan pemodelan klasifikasi pada data karyawan berlabel agar dapat mendukung deteksi dini risiko attrition?
 
 Goals    
-tujuan untuk menyelesaikan permasalahan diatas yaitu :  
-- Membangun model machine learning yang dapat memprediksi keberadaan serangan jantung dengan akurasi, precision, dan recall yang tinggi berdasarkan fitur klinis.  
-- Memilih model terbaik yang andal untuk konteks medis, dengan fokus pada minimisasi false negatives dan interpretasi faktor risiko utama.
+- Memahami struktur data karyawan, menangani anomali/kolom tidak informatif, serta menganalisis pola attrition melalui Exploratory Data Analysis (EDA) dan pengujian statistik.
+- Mengidentifikasi segmen atau kategori karyawan dengan tingkat attrition yang tinggi sebagai dasar perumusan rekomendasi bisnis.
+= Membangun dan mengevaluasi model klasifikasi (Logistic Regression dan Random Forest) untuk memprediksi risiko attrition secara terukur serta memberikan rekomendasi action items bagi perusahaan.
 
 Solution Statements
-- Menggunakan algoritma Logistic Regression sebagai baseline model karena sederhana dan kemampuan interpretasi yang baik dalam klasifikasi biner. Selain itu, menerapkan Gradient Boosting (XGBoost) untuk meningkatkan performa dengan memanfaatkan pendekatan ensemble yang kuat. 
-- Model akan dievaluasi menggunakan metrik akurasi, precision, recall, F1-score, dan AUC-ROC untuk mendapatkan model terbaik.
+- Menggunakan pendekatan analisis eksploratif dan uji statistik (chi2_contingency dan mannwhitneyu) untuk menguji signifikansi hubungan variabel dengan target Attrition pada data berlabel ($\alpha = 0,05$).
+- Membangun dan membandingkan model klasifikasi Logistic Regression (sebagai model baseline yang mudah diinterpretasikan) dan Random Forest Classifier (sebagai model ensemble berbasis pohon keputusan untuk menangkap pola non-linear).
+- Mengevaluasi model menggunakan metrik klasifikasi yang relevan (Accuracy, Precision, Recall, F1-Score, dan ROC-AUC) serta memanfaatkan feature importance untuk menyusun rekomendasi bisnis yang aplikatif.
 
 
 ## Data Understanding
-Dataset yang digunakan adalah Heart Disease Classification Dataset dengan 1.319 sampel dan 9 kolom. Dataset ini mencakup faktor risiko dan biomarker yang berkontribusi pada serangan jantung.   
+Dataset yang digunakan adalah employee_data.csv yang memuat data kepegawaian Jaya Jaya Maju dengan total 1.470 baris dan 35 kolom.
 
 | Jumlah baris     |  Jumlah kolom    |    
 |------------------|------------------|        
-|      1.319       |       9          |       
+|      1.470       |       35         | 
 
-Title : Heart Disease Classification Dataset   
-Source : Kaggle (https://www.kaggle.com/datasets/bharath011/heart-disease-classification-dataset/data)  
-Owner : Bharath_011   
-License : Open Database  
-Visibility : Publik   
-Usability : 9.41
+
+###TIPE DATA & MISSING VALUES###
+                            Dtype  Non-Null  Missing  Missing (%)  \
+EmployeeId                  int64      1470        0         0.00   
+Age                         int64      1470        0         0.00   
+Attrition                 float64      1058      412        28.03   
+BusinessTravel             object      1470        0         0.00   
+DailyRate                   int64      1470        0         0.00   
+Department                 object      1470        0         0.00   
+DistanceFromHome            int64      1470        0         0.00   
+Education                   int64      1470        0         0.00   
+EducationField             object      1470        0         0.00   
+EmployeeCount               int64      1470        0         0.00   
+EnvironmentSatisfaction     int64      1470        0         0.00   
+Gender                     object      1470        0         0.00   
+HourlyRate                  int64      1470        0         0.00   
+JobInvolvement              int64      1470        0         0.00   
+JobLevel                    int64      1470        0         0.00   
+JobRole                    object      1470        0         0.00   
+JobSatisfaction             int64      1470        0         0.00   
+MaritalStatus              object      1470        0         0.00   
+MonthlyIncome               int64      1470        0         0.00   
+MonthlyRate                 int64      1470        0         0.00   
+NumCompaniesWorked          int64      1470        0         0.00   
+Over18                     object      1470        0         0.00   
+OverTime                   object      1470        0         0.00   
+PercentSalaryHike           int64      1470        0         0.00   
+PerformanceRating           int64      1470        0         0.00   
+RelationshipSatisfaction    int64      1470        0         0.00   
+StandardHours               int64      1470        0         0.00   
+StockOptionLevel            int64      1470        0         0.00   
+TotalWorkingYears           int64      1470        0         0.00   
+TrainingTimesLastYear       int64      1470        0         0.00   
+WorkLifeBalance             int64      1470        0         0.00   
+YearsAtCompany              int64      1470        0         0.00   
+YearsInCurrentRole          int64      1470        0         0.00   
+YearsSinceLastPromotion     int64      1470        0         0.00   
+YearsWithCurrManager        int64      1470        0         0.00   
+
 
 ### Variabel
+Pada tahap awal eksplorasi dan pemeriksaan kualitas data, beberapa kelompok kolom yang menjadi perhatian utama antara lain:
 
-| Kolom            | Deskripsi                                           |
-|------------------|-----------------------------------------------------|
-| age              | Usia pasien                                         |
-| gender           | Jenis kelamin                                       |
-| impulse          | Denyut jantung                                      |
-| pressurehight    | Tekanan darah atas                                  |
-| pressurelow      | Tekanan darah bawah                                 |
-| glucose          | Kadar gula darah                                    |
-| kcm              | Kalium, kadar CK-MB, biomarker kerusakan jantung    |
-| troponin         | Kadar troponin, biomarker spesifik serangan jantung |
-| class            | Keberadaan serangan jantung                         |
+| KELOMPOK/KOLOM                           | Deskripsi                                |
+|------------------------------------------|------------------------------------------|
+| Attrition                                | Target klasifikasi status keluarnya karyawan (1 = keluar, 0 = bertahan; terdapat 412 nilai kosong pada dataset mentah)    |
+| EmployeeId                               | Identitas unik setiap karyawan (tidak memiliki duplikasi)  |
+| EmployeeCount, Over18, StandardHours     | Kolom dengan nilai konstan tunggal (1, Y, dan 80) sehingga tidak memberikan variasi informasi    |
+| OverTime, Department, MaritalStatus, BusinessTravel, JobRole, JobSatisfaction, WorkLifeBalance   | Fitur kategorikal/ordinal terkait beban lembur, unit kerja, status pernikahan, perjalanan dinas, peran jabatan, dan kepuasan kerja    |
+| MonthlyIncome, Age, YearsAtCompany, YearsSinceLastPromotion, DistanceFromHome, TotalWorkingYears, StockOptionLevel | Fitur numerik terkait kompensasi, usia, masa kerja, promosi, jarak ke kantor, dan kepemilikan opsi saham    |
 
 
 ## Exploratory Data Analysis (EDA)
-Deskripsi tabel
+###Ringkasan Awal Attrition
+- Dari eksplorasi pada 1.058 baris yang memiliki label Attrition:
+- Total karyawan berlabel: 1.058
+- Jumlah keluar (1): 179 karyawan (16,92%)
+- Jumlah bertahan (0): 879 karyawan (83,08%)
+- Terlihat adanya ketidakseimbangan kelas (class imbalance) antara karyawan yang bertahan dan yang keluar.
 
-| No | Column        | Non-Null Count | Dtype   |
-| -- | ------------- | -------------- | ------- |
-| 0  | age           | 1319           | int64   |
-| 1  | gender        | 1319           | int64   |
-| 2  | impluse       | 1319           | int64   |
-| 3  | pressurehight | 1319           | int64   |
-| 4  | pressurelow   | 1319           | int64   |
-| 5  | glucose       | 1319           | float64 |
-| 6  | kcm           | 1319           | float64 |
-| 7  | troponin      | 1319           | float64 |
-| 8  | class         | 1319           | object  |
+###Uji Signifikansi Bivariat ($p < 0,05$)
+Untuk memastikan faktor mana yang memiliki hubungan signifikan secara statistik terhadap Attrition, dilakukan uji Chi-Square (untuk variabel kategorikal/ordinal) dan Mann-Whitney U (untuk variabel numerik):
 
-|  tipe data  |  jumlah kolom  |
-|-------------|----------------|
-|    integer  |        5       |
-|    float    |        3       |
-|    object   |        1       |
+| No. | Uji Statistik | Fitur | p-value | Keterangan (α = 0,05) |
+|:---:|---|---|:---:|---|
+| 1 | Chi-Square | `OverTime` | 0,00000 | Signifikan |
+| 2 | Chi-Square | `Department` | 0,09890 | Tidak Signifikan |
+| 3 | Chi-Square | `JobRole` | 0,00000 | Signifikan |
+| 4 | Chi-Square | `MaritalStatus` | 0,00000 | Signifikan |
+| 5 | Chi-Square | `BusinessTravel` | 0,00123 | Signifikan |
+| 6 | Chi-Square | `JobSatisfaction` | 0,00430 | Signifikan |
+| 7 | Chi-Square | `WorkLifeBalance` | 0,00703 | Signifikan |
+| 8 | Mann-Whitney | `MonthlyIncome` | 0,00000 | Signifikan |
+| 9 | Mann-Whitney | `Age` | 0,00000 | Signifikan |
+| 10 | Mann-Whitney | `YearsAtCompany` | 0,00000 | Signifikan |
+| 11 | Mann-Whitney | `YearsSinceLastPromotion` | 0,08984 | Tidak Signifikan |
+| 12 | Mann-Whitney | `DistanceFromHome` | 0,01345 | Signifikan |
 
-|  Data duplikat  |
-|-----------------|
-|        0        |
+###Insight Statistik:
+- Faktor yang sangat signifikan memengaruhi attrition mencakup lembur (OverTime), peran pekerjaan (JobRole), status pernikahan (MaritalStatus), frekuensi perjalanan dinas (BusinessTravel), kepuasan kerja (JobSatisfaction), keseimbangan kerja-hidup (WorkLifeBalance), pendapatan bulanan (MonthlyIncome), usia (Age), masa kerja (YearsAtCompany), dan jarak rumah ke kantor (DistanceFromHome).
+- Sebaliknya, Department ($p = 0,09890$) dan YearsSinceLastPromotion ($p = 0,08984$) tidak menunjukkan hubungan yang signifikan secara statistik pada tingkat kepercayaan 95%.
 
-Pada tabel diatas, menunjukkan bahwa tidak terdapat missing value dan data duplikat
+###Visualisasi EDA
+- eda_utama_jaya_jaya_maju.png: Membandingkan tingkat attrition berdasarkan OverTime, Department, MaritalStatus, dan BusinessTravel terhadap garis rata-rata attrition sebesar 16,9%.
+- eda_jobrole_jaya_jaya_maju.png: Membandingkan tingkat attrition di setiap JobRole.
 
-Infomasi statistik masing-masing kolom
-| Statistik | age    | gender | impulse | pressurehight | pressurelow | glucose | kcm    | troponin |
-| --------- | ------ | ------ | ------- | ------------- | ----------- | ------- | ------ | -------- |
-| count     | 1319.000000   | 1319.000000   | 1319.000000    | 1319.000000          | 1319.000000        | 1319.000000    | 1319.000000   | 1319.000000     |
-| mean      | 56.191812  | 0.659592   | 78.34336619   | 127.170584        | 72.269143       | 146.634344  | 15.274306  | 0.360942     |
-| std       | 13.647315  | 0.474027   | 51.630270   | 26.122720         | 14.033924       | 74.923045   | 46.327083  | 1.154568     |
-| min       | 14.000000  | 0.000000   | 20.000000   | 42.000000         | 38.000000       | 35.000000   | 0.321000   | 0.001000    |
-| 25%       | 47.000000  | 0.000000   | 64.000000   | 110.000000        | 62.000000       | 98.000000   | 1.655000   | 0.006000    |
-| 50%       | 58.000000  | 1.000000   | 74.000000   | 124.000000        | 72.000000       | 116.000000  | 2.850000   | 0.014000    |
-| 75%       | 65.000000  | 1.000000   | 85.000000   | 143.000000        | 81.000000       | 169.500000  | 5.805000   | 0.085500    |
-| max       | 103.000000 | 1.000000   | 1111.000000 | 223.000000        | 154.000000      | 541.000000  | 300.000000 | 10.300000    |
+## Data Preparation
 
-Dari tabel diatas, diketahui bahwa :    
-- Age (usia)
-  - mean = 56.19 (~56 tahun)
-  - rentang usia sangat luas, yaitu min = 14 tahun dan max = 103 tahun
-  - Distribusi sedikit miring ke kiri (median 58 > mean 56.19), dengan lebih banyak pasien di usia tua.
-  - Sebagian besar pasien (50%) berusia antara 47–65 tahun (Q1–Q3), menunjukkan fokus pada kelompok usia menengah hingga lanjut.
+Tahapan persiapan data yang dilakukan dalam proyek ini meliputi:
+- Pemisahan data berlabel: Menggunakan 1.058 baris yang memiliki label Attrition untuk analisis eksploratif, pengujian statistik, serta pelatihan dan pengujian model, sementara 412 baris dengan Attrition kosong (NaN) dipisahkan agar tidak mencemari proses training.
+- Penghapusan fitur tidak informatif: Menyisihkan kolom identitas (EmployeeId) serta kolom bernilai konstan (EmployeeCount, Over18, StandardHours) karena tidak memberikan variasi informasi prediktif.
+- Preprocessing & Pembagian Data: Melakukan encoding pada variabel kategorikal, scaling pada fitur numerik menggunakan StandardScaler, serta membagi dataset menjadi data latih dan data uji (212 sampel data uji) dengan train_test_split.
 
-- Gender (jenis kelamin)
-  - mean = 0.66 menunjukkan ~66% pasien adalah laki-laki dan ~34% perempuan.
-  - konsisten dengan literatur medis, di mana laki-laki memiliki risiko CVD lebih tinggi dibandingkan perempuan pada usia tertentu.
+## Modeling & Evaluation
+Dua algoritma klasifikasi dibandingkan pada data uji (212 sampel: 176 bertahan, 36 keluar), yaitu Logistic Regression dan Random Forest.
 
-- Impulse (detak jantung)
-  - Detak jantung rata-rata (78.34 bpm) berada dalam rentang normal (60–100 bpm).
-  - Sebagian besar pasien (50%) memiliki detak jantung antara 64–85 bpm, yang normal.
+###Perbandingan Metrik Evaluasi pada Data Uji
+ Model  Accuracy  Precision  Recall  F1-Score  ROC-AUC
+Logistic Regression    0.7406     0.3733  0.7778    0.5045   0.8038
+      Random Forest    0.8632     0.7692  0.2778    0.4082   0.7950
 
-- pressurehight (Tekanan Darah Sistolik) dan Pressurelow (Tekanan Darah Diastolik)
-  - Sebagian besar pasien memiliki tekanan sistolik 110–143 mmHg dan diastolik 62–81 mmHg.
+###Classification Report (Random Forest)
+precision    recall  f1-score   support
 
-- Glucose (kadar gula darah)
-  - Sebagian besar pasien (50%) memiliki kadar gula 98–169.5 mg/dL.
+Bertahan (0)       0.87      0.98      0.92       176
+  Keluar (1)       0.77      0.28      0.41        36
 
-- Kcm (CK-MB, Biomarker Jantung)
-  - Sebagian besar pasien (50%) memiliki CK-MB antara 1.655–5.805, yang berada di kisaran normal atau sedikit meningkat.
+    accuracy                           0.86       212
+   macro avg       0.82      0.63      0.67       212
+weighted avg       0.85      0.86      0.84       212
 
-- Troponin (Biomarker Serangan Jantung)
-  - Sebagian besar pasien (50%) memiliki troponin sangat rendah (0.006–0.0855), yang normal (< 0.04 ng/mL). Nilai tinggi kemungkinan terkait dengan kasus positif serangan jantung.
-  - Variabilitas besar (std = 1.15) menunjukkan perbedaan signifikan antara pasien dengan dan tanpa serangan jantung.
+##Analisis Hasil Model
 
+- Logistic Regression unggul pada metrik Recall (0,7778), F1-Score (0,5045), dan ROC-AUC (0,8038). Dalam konteks bisnis HR untuk mendeteksi dini karyawan yang berisiko resign, recall yang tinggi sangat penting karena meminimalkan false negative (karyawan yang sebenarnya akan keluar tetapi gagal terdeteksi oleh sistem).
+- Random Forest unggul pada Accuracy (0,8632) dan Precision (0,7692), namun memiliki recall kelas keluar yang rendah (0,2778 — hanya mendeteksi sekitar 28% karyawan yang benar-benar keluar). Model ini cenderung konservatif sehingga cocok digunakan jika perusahaan hanya ingin melakukan intervensi pada kandidat dengan keyakinan tinggi.
 
-Korelasi antar fitur
-![image](https://github.com/user-attachments/assets/dfafc7ef-a8eb-4bf8-b618-1e01641bc429)
-    
-- Pressurehight dan Pressurelow -> Korelasi = 0.59 (sedang, positif) menunjukkan tekanan darah sistolik dan diastolik memiliki korelasi positif sedang, wajar karena keduanya mengukur tekanan darah secara keseluruhan.
-- troponin (0.23), age (0.24), dan kcm (0.22) adalah prediktor utama serangan jantung berdasarkan korelasi dengan class. Fitur lain seperti impulse dan glucose memiliki pengaruh minimal.
-- Korelasi rendah secara keseluruhan menunjukkan pentingnya model seperti XGBoost untuk menangkap pola kompleks.
+###Top 10 Faktor Paling Berpengaruh terhadap Attrition
 
+Berdasarkan nilai feature importance dari model Random Forest: 
+![Attrition-Rate](./Attrition-Rate/feature_importance_top10/png)
 
-Distribusi kelas
+Faktor teratas yang konsisten muncul baik di uji statistik bivariat maupun feature importance adalah OverTime, MonthlyIncome, Age, DistanceFromHome, dan YearsAtCompany.
 
-![image](https://github.com/user-attachments/assets/4ea0cf3f-c233-4244-bc28-609e4978b1f7)
-    
-- Kelas 0 (negative) = 509 sampel, Kelas 1 (positive) = 810 sampel dari total 1319 sampel.
-- Dataset menunjukkan ketidakseimbangan kelas, dengan kelas 1 (positive, menunjukkan serangan jantung) lebih dominan dibandingkan kelas 0 (negative).
-- ketidakseimbangan dapat menyebabkan model bias terhadap kelas mayoritas (positive). Maka akan digunakan teknik seperti SMOTE (Synthetic Minority Oversampling Technique) untuk menyeimbangkan data latih.
+##Rekomendasi Action Items
 
-## Data Preparation     
-Mengubah nama kolom 'impluse' diubah menjadi 'impulse' agar memudahkan dan tidak membingungkan dan mengubah kolom 'class' menjadi numerik (negative=0, positive=1), melakukan encoding kembali sebagai langkah permanen untuk mempersiapkan data untuk pelatihan model.    
+Untuk menekan angka attrition dari 16,92% ke level yang lebih sehat, berikut beberapa action items berbasis data yang dapat diterapkan oleh Jaya Jaya Maju:
+###Pengendalian Beban Lembur (OverTime) & Peningkatan Work-Life Balance
+- Lakukan audit beban kerja pada tim atau JobRole dengan jam lembur tertinggi.
+- Terapkan batas maksimal lembur bulanan, redistribusi tugas antar anggota tim, atau penambahan tenaga kerja pada divisi yang mengalami bottleneck.
+- Sediakan opsi kompensasi waktu istirahat (time-off in lieu) bagi karyawan yang terpaksa lembur pada proyek kritis.
 
-Melakukan standarisasi numerik untuk memastikan semua fitur memiliki skala yang seragam dengan mean 0 dan standar deviasi 1, sehingga algoritma machine learning seperti Logistic Regression atau XGBoost dapat bekerja secara optimal tanpa dipengaruhi oleh perbedaan skala asli fitur seperti age, impulse, pressurehight, pressurelow, glucose, kcm, dan troponin.   
-`scaler = StandardScaler()`      
-`numeric_features = ['age', 'impulse', 'pressurehight', 'pressurelow', 'glucose', 'kcm', 'troponin']`      
-`df[numeric_features] = scaler.fit_transform(df[numeric_features])`    
+###Evaluasi Struktur Kompensasi & Insentif (MonthlyIncome & StockOptionLevel)
+- Lakukan benchmarking gaji secara berkala terhadap standar pasar industri edutech, terutama bagi peran dengan tingkat attrition tinggi dan karyawan berkinerja baik.
+- Pertimbangkan perluasan skema insentif jangka panjang seperti StockOptionLevel, bonus retensi, atau peninjauan kenaikan gaji bertahap bagi karyawan potensial agar lebih kompetitif.
 
-- `scaler = StandardScaler()`-> Membuat objek StandardScaler dari library scikit-learn. StandardScaler adalah teknik standarisasi yang mengubah data sehingga memiliki mean = 0 dan standar deviasi = 1 (distribusi standar normal).
-- `numeric_features = ['age', 'impulse', 'pressurehight', 'pressurelow', 'glucose', 'kcm', 'troponin']` ->  mendefinisikan daftar kolom numerik dalam df yang akan diskalakan. Kolom ini dipilih karena berisi data numerik.
-- Kolom target `class` tidak diskalakan karena digunakan sebagai label untuk klasifikasi.
-- `scaler.fit_transform:
-fit`  -> Menghitung mean dan standar deviasi untuk setiap kolom dalam numeric_features.
-
-Pemisahan fitur dan target juga pembagian data train dan data test menjadi 80% train dan 20% test    
-`X = df.drop('class', axis=1)`   
-`y = df['class']`    
-
-`X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)`
-
-- data.drop('class', axis=1) menghapus kolom class dari DataFrame data, yang merupakan target atau label yang akan diprediksi (0 = negative, 1 = positive).
-- Hasilnya, X berisi semua fitur numerik (age, impulse, pressurehight, pressurelow, glucose, kcm, troponin) yang akan digunakan untuk melatih model.
-- train_test_split dari pustaka sklearn.model_selection membagi dataset menjadi dua bagian, yaitu data latih (training set) dan data uji (test set).
- 
-**SMOTE** diterapkan pada data latih untuk menyeimbangkan jumlah kelas, dimana SMOTE adalah teknik oversampling yang diimpor dari pustaka imblearn (imbalanced-learn), digunakan untuk menyeimbangkan dataset dengan ketidakseimbangan kelas dengan membuat sampel sintetis untuk kelas minoritas.
-
-`smote = SMOTE(random_state=42)`   
-`X_train_balanced, y_train_balanced = smote.fit_resample(X_train, y_train)`
-
-- `SMOTE(random_state=42)` -> Membuat objek SMOTE.
-- `random_state=42` digunakan agar proses oversampling bisa direproduksi dan hasilnya sama setiap kali dijalankan.
-- `smote.fit_resample(X_train, y_train)` -> `fit_resample()` adalah metode utama SMOTE yang akan menganalisis distribusi kelas di `y_train`.
-- Menambahkan sampel sintetis ke kelas minoritas hingga distribusinya seimbang dengan kelas mayoritas.
-- Proses tersebut dilakukan hanya pada data pelatihan (x_train), bukan data uji, agar model tidak belajar dari data sintetis yang tidak realistis pada saat evaluasi.
-
-Cara Kerja SMOTE :
-- Untuk setiap sampel di kelas minoritas, SMOTE memilih beberapa tetangga terdekat kemudian mengambil titik acak di antara titik data asli dan tetangga terdekat untuk membuat data baru (sintetik).
-- Proses tersebut dilakukan berulang kali sampai jumlah data minoritas setara dengan mayoritas.
-
-Teknik SMOTE berhasil melakukan oversampling pada kelas minoritas sehingga jumlah data di setiap kelas seimbang.
-Jumlah total data setelah SMOTE : 1294
-|  Kelas 0 (negative) | kelas 1 (positive) |
-|---------------------|--------------------|
-|         647         |         647        |
-
-## Modeling
-**Logistic Regression** dengan parameter :    
-`lr_model = LogisticRegression(C=1.0, random_state=42)`   
-`lr_model.fit(X_train_balanced, y_train_balanced)`
-
-dengan parameter :
-- `LogisticRegression(...)`  -> Membuat objek model regresi logistik untuk klasifikasi biner (atau multiclass).
-- `C=1.0`  -> Parameter regularisasi invers. Ini mengontrol seberapa banyak regularisasi yang diterapkan ke model :   
-Semakin besar C, semakin lemah regularisasi → model bisa overfit.   
-Semakin kecil C, semakin kuat regularisasi → model lebih sederhana dan bisa underfit.   
-`C=1.0` adalah nilai default, artinya regularisasi dalam tingkat moderat.
-- `random_state=42`  -> Nilai acak untuk memastikan hasil yang reproducible atau hasil tidak berubah-ubah tiap dijalankan.
-- `fit(X_train_balanced, y_train_balanced)`  -> Melatih model dengan data training yang sudah di-balance dengan SMOTE
-- Kelebihan : Sederhana, interpretable, cocok untuk baseline model.
-- Kekurangan : Tidak menangani hubungan non-linear dengan baik.
-
-Cara kerja :    
-- Model menghitung linear combination yang diproses dengan fungsi sigmoid/logistic untuk menghasilkan probabilitas.
-Probabilitas ini dibandingkan dengan threshold (biasanya 0.5) untuk menentukan kelas.
-
-  
-**XGBoost Classifier** dengan parameter :     
-`xgb_model = XGBClassifier(n_estimators=100, learning_rate=0.1, max_depth=6, random_state=42)`   
-`xgb_model.fit(X_train_balanced, y_train_balanced)`
-
-dengan parameter :   
-- `XGBClassifier(...)` -> 	Memanggil constructor dari XGBoost Classifier (untuk klasifikasi).
-- `n_estimators=100`  ->	Jumlah decision tree (pohon keputusan) yang akan dibangun secara bertahap dalam proses boosting.    
-Nilai umum : 100–1000.
-- `learning_rate=0.1`	 -> Ukuran langkah pembelajaran tiap pohon baru. Semakin kecil nilainya, maka model belajar lebih perlahan, lebih stabil dan bisa mencegah overfitting.   
-Default-nya adalah 0.3.
-- `max_depth=6`  ->	Kedalaman maksimal dari tiap pohon. Semakin besar, semakin kompleks pohonnya, artinya bisa overfit.    
-- `random_state=42`	-> Nilai acak untuk memastikan hasil yang reproducible atau hasil tidak berubah-ubah tiap dijalankan.
-- `fit(X_train_balanced, y_train_balanced)`  -> Melatih model dengan data training yang sudah di-balance dengan SMOTE
-- Kelebihan : Performa tinggi, menangani ketidakseimbangan kelas, dan memberikan feature importance.
-- Kekurangan : Rentan overfitting dan kurang cocok untuk data yang sangat imbalanced
-
-
-Cara kerja :
-- Model bekerja dengan membangun serangkaian pohon keputusan (decision trees) secara berurutan.
-- Setiap pohon baru dibuat untuk memperbaiki kesalahan (error) dari pohon sebelumnya.
-- Pada setiap iterasi, model meminimalkan loss function (seperti log-loss untuk klasifikasi) menggunakan teknik gradien.
-- Hasil akhir adalah gabungan dari semua pohon.
-
-
-## Evaluation
-
-#### Logistic Regression
-Evaluasi Logistic Regression :
-              precision    recall  f1-score   support
-
-           0       0.67      0.86      0.76       101
-           1       0.90      0.74      0.81       163
-
-    accuracy                           0.79       264
-  `macro avg       0.79      0.80      0.78       264`    
-  `weighted avg    0.81      0.79      0.79       264`
-
-`AUC-ROC (Logistic Regression) : 0.8872927170017615`
-
-Hasil evaluasi :   
-- Tidak terlalu bias ke salah satu kelas.
-- AUC-ROC tinggi menunjukkan kemampuan klasifikasinya sudah baik.
-- F1-score dan precision/recall seimbang
-
-![image](https://github.com/user-attachments/assets/11a531df-71aa-41e4-8438-444c36ce4f65)
-   
-- True Negative (TN) = 87. Model benar memprediksi 87 sampel kelas 0 sebagai 0.
-- False Positive (FP) = 14. Model salah memprediksi 14 sampel kelas 0 sebagai 1.
-- False Negative (FN) = 42. Model salah memprediksi 42 sampel kelas 1 sebagai 0.
-- True Positive (TP) = 121. Model benar memprediksi 121 sampel kelas 0 sebagai 1.
-- Model cenderung lebih sensitif terhadap kelas 0 (negatif) dibanding kelas 1 (positif).
-- 42 data kelas 1 salah diklasifikasi sebagai 0 menunjukkan kelemahan model dalam mengenali kelas positif.
-
-
-#### XGBoost
-Evaluasi XGBoost :
-              precision    recall  f1-score   support
-
-           0       0.98      0.98      0.98       101
-           1       0.99      0.99      0.99       163
-
-    accuracy                           0.98       264
-  `macro avg       0.98      0.98      0.98       264`    
-  `weighted avg    0.98      0.98      0.98       264`
-
-`AUC-ROC (XGBoost) : 0.9950191338152221`
-   
-- dibandingkan dengan hasil evaluasi model logistic regression, XGBoost unggul jauh di semua metrik dibanding Logistic Regression.
-- AUC-ROC sangat tinggi menunjukkan kemampuan klasifikasinya sangat baik.
-   
-![image](https://github.com/user-attachments/assets/c20fa139-92d2-4c29-8137-1e29c1680600)
-  
-- True Negative (TN) = 99. Model benar memprediksi 99 sampel kelas 0 sebagai 0.
-- False Positive (FP) = 2. Model salah memprediksi 2 sampel kelas 0 sebagai 1.
-- False Negative (FN) = 2. Model salah memprediksi 2 sampel kelas 1 sebagai 0.
-- True Positive (TP) = 161. Model benar memprediksi 161 sampel kelas 1 sebagai 1.   
-
-### Kesimpulan :
-Model XGBoost memberikan performa yang lebih unggul untuk dapat memprediksi keberadaan serangan jantung dibandingkan Logistic Regression di semua metrik evaluasi, seperti accuracy, precision, recall, f1-score, dan AUC-ROC.
-AUC-ROC XGBoost sebesar 0.995 menunjukkan bahwa model memiliki kemampuan sangat tinggi dalam membedakan antara kelas positif dan negatif.
-Confusion matrix menunjukkan tingkat kesalahan yang sangat kecil (hanya 4 kesalahan dari 264 data), dengan hanya 2 data kelas 0 dan 2 data kelas 1 yang salah klasifikasi.
-
-Sementara itu, model Logistic Regression masih menunjukkan performa yang cukup baik, dengan akurasi 79% dan AUC-ROC 0.887, serta hasil metrik yang cukup seimbang antara precision dan recall.
-Namun, Logistic Regression masih mengalami kesulitan dalam mengklasifikasi kelas positif, terlihat dari 42 data kelas 1 yang salah diklasifikasikan sebagai kelas 0.
-
-
-
-
-
-
--------------
-
+###Program Retensi untuk Karyawan Muda & Masa Kerja Awal (Age, TotalWorkingYears, YearsAtCompany)
+- Perkuat program onboarding, mentoring, dan jalur karier (career pathing) yang jelas bagi karyawan usia muda dan karyawan dengan masa kerja awal (1–3 tahun pertama).
+- Lakukan stay interview rutin setiap 6 bulan untuk mendeteksi ketidakpuasan terkait JobSatisfaction sebelum berujung pada pengunduran diri.
 
