@@ -1,37 +1,27 @@
 # Laporan Project Attrition Rate Jaya Jaya Maju
-link dashboard (looker studio) : https://datastudio.google.com/reporting/e732cbcf-2ebc-4703-9636-380a32e41ceb
-
-## Project Overview
-Jaya Jaya Maju merupakan perusahaan multinasional di bidang edutech yang memiliki banyak karyawan tersebar di berbagai divisi dan peran pekerjaan. Salah satu tantangan utama dalam pengelolaan sumber daya manusia (Human Resources) adalah tingginya tingkat attrition (rasio karyawan yang keluar dibandingkan dengan total karyawan). Tingginya angka keluarnya karyawan dapat mengganggu keberlangsungan operasional, menurunkan produktivitas tim, serta meningkatkan biaya rekrutmen dan pelatihan karyawan baru.
-
-Mengapa Masalah Ini Harus Diselesaikan?
-Mengidentifikasi pola dan faktor yang mendorong terjadinya attrition sejak dini membantu manajemen dan tim HR merancang kebijakan retensi yang lebih tepat sasaran, seperti evaluasi beban kerja/lembur, pengembangan karier, serta perbaikan kebijakan kompensasi dan lingkungan kerja. Pendekatan berbasis data memungkinkan perusahaan mengambil keputusan yang lebih objektif dan terukur dibandingkan sekadar reaktif setelah karyawan mengundurkan diri.
-
 
 ## Business Understanding
-Problem Statements
-- Faktor apa saja yang memengaruhi terjadinya attrition pada karyawan Jaya Jaya Maju berdasarkan karakteristik pekerjaan, kondisi kerja, dan demografi?
-- Bagaimana perbedaan tingkat attrition pada tiap kelompok karyawan (seperti OverTime, Department, Masa Kerja, Pendapatan, dan JobRole) dibandingkan rata-rata attrition perusahaan?
-- Bagaimana menyusun alur analisis dan pemodelan klasifikasi pada data karyawan berlabel agar dapat mendukung deteksi dini risiko attrition?
+Jaya Jaya Maju merupakan salah satu perusahaan multinasional yang telah berdiri sejak tahun 2000 dan memiliki lebih dari 1.000 karyawan yang tersebar di seluruh penjuru negeri. Meskipun perusahaan berkembang pesat, departemen sumber daya manusia (HR) menghadapi tantangan serius terkait tingginya tingkat keluar-masuk karyawan (employee attrition rate), yang pada data berlabel tercatat mencapai 16,9%. Tingginya angka attrition ini berdampak langsung pada peningkatan biaya rekrutmen, hilangnya talenta berpengalaman, dan menurunnya produktivitas tim.
 
-Goals    
-- Memahami struktur data karyawan, menangani anomali/kolom tidak informatif, serta menganalisis pola attrition melalui Exploratory Data Analysis (EDA) dan pengujian statistik.
-- Mengidentifikasi segmen atau kategori karyawan dengan tingkat attrition yang tinggi sebagai dasar perumusan rekomendasi bisnis.
-= Membangun dan mengevaluasi model klasifikasi (Logistic Regression dan Random Forest) untuk memprediksi risiko attrition secara terukur serta memberikan rekomendasi action items bagi perusahaan.
+Permasalahan Bisnis   
+1. Bagaimana cara mengidentifikasi faktor-faktor utama yang paling berpengaruh terhadap keputusan karyawan untuk keluar (attrition) di Jaya Jaya Maju?
+2. Departemen, peran pekerjaan (JobRole), dan kondisi kerja mana yang memiliki tingkat attrition tertinggi sehingga perlu menjadi prioritas intervensi HR?
+3. Bagaimana cara membangun model machine learning yang mampu memprediksi risiko attrition karyawan secara akurat agar tim HR dapat mengambil langkah pencegahan lebih awal?
+4. Bagaimana cara menyajikan insight dan metrik attrition dalam sebuah business dashboard interaktif agar mudah dipantau dan dianalisis oleh pemangku kepentingan HR?
 
-Solution Statements
-- Menggunakan pendekatan analisis eksploratif dan uji statistik (chi2_contingency dan mannwhitneyu) untuk menguji signifikansi hubungan variabel dengan target Attrition pada data berlabel ($\alpha = 0,05$).
-- Membangun dan membandingkan model klasifikasi Logistic Regression (sebagai model baseline yang mudah diinterpretasikan) dan Random Forest Classifier (sebagai model ensemble berbasis pohon keputusan untuk menangkap pola non-linear).
-- Mengevaluasi model menggunakan metrik klasifikasi yang relevan (Accuracy, Precision, Recall, F1-Score, dan ROC-AUC) serta memanfaatkan feature importance untuk menyusun rekomendasi bisnis yang aplikatif.
+Cakupan Proyek
+- Exploratory Data Analysis (EDA): Melakukan agregasi data terlebih dahulu sebelum visualisasi untuk menganalisis tingkat attrition berdasarkan variabel utama (OverTime, Department, MaritalStatus, BusinessTravel, dan JobRole).
+- Data Preprocessing & Feature Engineering: Membersihkan kolom yang tidak relevan/konstan, menyimpan dataset bersih untuk kebutuhan dashboard (jaya_jaya_maju_clean_dashboard.csv), serta membagi data (train_test_split dengan stratify=y) di awal sebelum imputation, scaling, dan one-hot encoding menggunakan ColumnTransformer dan Pipeline guna mencegah data leakage.
+- Modeling & Evaluation: Melatih dan membandingkan dua model klasifikasi, yaitu Logistic Regression (baseline yang mudah diinterpretasi) dan Random Forest Classifier (non-linear & ekstraksi feature importance), serta mengekspor 10 faktor pendorong utama (jaya_jaya_maju_top10_factors.csv).
+- Business Dashboard: Membangun dashboard interaktif menggunakan Looker Studio yang menampilkan KPI utama, Top 10 Faktor Pendorong Attrition, dan Attrition Rate per JobRole dengan fitur cross-filtering.
 
-
-## Data Understanding
-Dataset yang digunakan adalah employee_data.csv yang memuat data kepegawaian Jaya Jaya Maju dengan total 1.470 baris dan 35 kolom.
+## Persiapan
+### Sumber Data
+- Dataset karyawan Jaya Jaya Maju (employee_data.csv)
 
 | Jumlah baris     |  Jumlah kolom    |    
 |------------------|------------------|        
 |      1.470       |       35         | 
-
 
 ### TIPE DATA & MISSING VALUES###
 | No. | Variabel | Tipe Data | Non-Null | Missing | Missing (%) |
@@ -72,92 +62,52 @@ Dataset yang digunakan adalah employee_data.csv yang memuat data kepegawaian Jay
 | 34 | YearsSinceLastPromotion | int64 | 1.470 | 0 | 0,00 |
 | 35 | YearsWithCurrManager | int64 | 1.470 | 0 | 0,00 |
 
+- Dataset turunan hasil preprocessing untuk kebutuhan dashboard:
+  - jaya_jaya_maju_clean_dashboard.csv (data karyawan bersih tanpa encoding/scaling, dilengkapi kolom Status_Karyawan untuk filter dan agregasi interaktif di Looker Studio).
+  - jaya_jaya_maju_top10_factors.csv (peringkat 10 fitur paling berpengaruh berdasarkan feature importance model Random Forest).
 
-### Variabel
-Pada tahap awal eksplorasi dan pemeriksaan kualitas data, beberapa kelompok kolom yang menjadi perhatian utama antara lain:
+## Setuo Environment
+Proyek ini dikembangkan menggunakan Google Colab (Python 3). Untuk menjalankan notebook secara lokal, menggunakan perintah berikut:
 
-| KELOMPOK/KOLOM                           | Deskripsi                                |
-|------------------------------------------|------------------------------------------|
-| Attrition                                | Target klasifikasi status keluarnya karyawan (1 = keluar, 0 = bertahan; terdapat 412 nilai kosong pada dataset mentah)    |
-| EmployeeId                               | Identitas unik setiap karyawan (tidak memiliki duplikasi)  |
-| EmployeeCount, Over18, StandardHours     | Kolom dengan nilai konstan tunggal (1, Y, dan 80) sehingga tidak memberikan variasi informasi    |
-| OverTime, Department, MaritalStatus, BusinessTravel, JobRole, JobSatisfaction, WorkLifeBalance   | Fitur kategorikal/ordinal terkait beban lembur, unit kerja, status pernikahan, perjalanan dinas, peran jabatan, dan kepuasan kerja    |
-| MonthlyIncome, Age, YearsAtCompany, YearsSinceLastPromotion, DistanceFromHome, TotalWorkingYears, StockOptionLevel | Fitur numerik terkait kompensasi, usia, masa kerja, promosi, jarak ke kantor, dan kepemilikan opsi saham    |
+| # Buat virtual environment (opsional)
+python -m venv venv
+source venv/bin/activate  # macOS/Linux
+# venv\Scripts\activate   # Windows
 
+# Install library yang dibutuhkan
+pip install pandas numpy matplotlib seaborn scikit-learn |
 
-## Exploratory Data Analysis (EDA)
-###Ringkasan Awal Attrition
-- Dari eksplorasi pada 1.058 baris yang memiliki label Attrition:
-- Total karyawan berlabel: 1.058
-- Jumlah keluar (1): 179 karyawan (16,92%)
-- Jumlah bertahan (0): 879 karyawan (83,08%)
-- Terlihat adanya ketidakseimbangan kelas (class imbalance) antara karyawan yang bertahan dan yang keluar.
+Jalankan notebook dari awal hingga akhir (urutan: Load Data → EDA Berbasis Agregasi → Preprocessing & Pipeline → Modeling & Evaluasi → Ekspor CSV untuk Looker Studio).
 
-### Uji Signifikansi Bivariat ($p < 0,05$)
-Untuk memastikan faktor mana yang memiliki hubungan signifikan secara statistik terhadap Attrition, dilakukan uji Chi-Square (untuk variabel kategorikal/ordinal) dan Mann-Whitney U (untuk variabel numerik):
+## Business Dashboard
 
-| No. | Uji Statistik | Fitur | p-value | Keterangan (α = 0,05) |
-|:---:|---|---|:---:|---|
-| 1 | Chi-Square | `OverTime` | 0,00000 | Signifikan |
-| 2 | Chi-Square | `Department` | 0,09890 | Tidak Signifikan |
-| 3 | Chi-Square | `JobRole` | 0,00000 | Signifikan |
-| 4 | Chi-Square | `MaritalStatus` | 0,00000 | Signifikan |
-| 5 | Chi-Square | `BusinessTravel` | 0,00123 | Signifikan |
-| 6 | Chi-Square | `JobSatisfaction` | 0,00430 | Signifikan |
-| 7 | Chi-Square | `WorkLifeBalance` | 0,00703 | Signifikan |
-| 8 | Mann-Whitney | `MonthlyIncome` | 0,00000 | Signifikan |
-| 9 | Mann-Whitney | `Age` | 0,00000 | Signifikan |
-| 10 | Mann-Whitney | `YearsAtCompany` | 0,00000 | Signifikan |
-| 11 | Mann-Whitney | `YearsSinceLastPromotion` | 0,08984 | Tidak Signifikan |
-| 12 | Mann-Whitney | `DistanceFromHome` | 0,01345 | Signifikan |
+Business dashboard interaktif dibangun menggunakan Looker Studio agar tim HR dapat memantau kondisi attrition secara mandiri tanpa harus membaca kode.
 
-### Insight Statistik:
-- Faktor yang sangat signifikan memengaruhi attrition mencakup lembur (OverTime), peran pekerjaan (JobRole), status pernikahan (MaritalStatus), frekuensi perjalanan dinas (BusinessTravel), kepuasan kerja (JobSatisfaction), keseimbangan kerja-hidup (WorkLifeBalance), pendapatan bulanan (MonthlyIncome), usia (Age), masa kerja (YearsAtCompany), dan jarak rumah ke kantor (DistanceFromHome).
-- Sebaliknya, Department ($p = 0,09890$) dan YearsSinceLastPromotion ($p = 0,08984$) tidak menunjukkan hubungan yang signifikan secara statistik pada tingkat kepercayaan 95%.
+Link Dashboard: https://datastudio.google.com/reporting/e732cbcf-2ebc-4703-9636-380a32e41ceb
 
-### Visualisasi EDA
-- eda_utama_jaya_jaya_maju.png: Membandingkan tingkat attrition berdasarkan OverTime, Department, MaritalStatus, dan BusinessTravel terhadap garis rata-rata attrition sebesar 16,9%.
-- eda_jobrole_jaya_jaya_maju.png: Membandingkan tingkat attrition di setiap JobRole.
+## Komponen Utama Dashboard
+- KPI Scorecards: Menampilkan Total Karyawan, Total Karyawan Keluar (Attrition = 1), Attrition Rate (%), serta rata-rata metrik kunci seperti pendapatan bulanan/masa kerja.
+- Attrition Rate per JobRole (Interaktif): Grafik batang horizontal dari jaya_jaya_maju_clean_dashboard.csv dengan fitur cross-filtering dan drill-down.
+- Top 10 Faktor Pendorong Attrition: Grafik batang horizontal dari jaya_jaya_maju_top10_factors.csv yang menunjukkan persentase kontribusi relatif tiap fitur berdasarkan model Random Forest.
 
-## Data Preparation
+## Evaluasi Model
+Dua model dilatih menggunakan Pipeline bebas data leakage (dengan class_weight="balanced" untuk menangani ketidakseimbangan kelas attrition) dan dievaluasi pada data uji:
 
-Tahapan persiapan data yang dilakukan dalam proyek ini meliputi:
-- Pemisahan data berlabel: Menggunakan 1.058 baris yang memiliki label Attrition untuk analisis eksploratif, pengujian statistik, serta pelatihan dan pengujian model, sementara 412 baris dengan Attrition kosong (NaN) dipisahkan agar tidak mencemari proses training.
-- Penghapusan fitur tidak informatif: Menyisihkan kolom identitas (EmployeeId) serta kolom bernilai konstan (EmployeeCount, Over18, StandardHours) karena tidak memberikan variasi informasi prediktif.
-- Preprocessing & Pembagian Data: Melakukan encoding pada variabel kategorikal, scaling pada fitur numerik menggunakan StandardScaler, serta membagi dataset menjadi data latih dan data uji (212 sampel data uji) dengan train_test_split.
+| Model  |Accuracy  | Precision  | Recall  | F1-Score  | ROC-AUC  |
+| Logistic Regression  | 0.7358  | 0.3649  | 0.7500  | 0.4909  | 0.8127   |
+| Random Forest  | 0.8679  | 0.7857  | 0.3056  | 0.4400  | 0.7972  |
 
-## Modeling & Evaluation
-Dua algoritma klasifikasi dibandingkan pada data uji (212 sampel: 176 bertahan, 36 keluar), yaitu Logistic Regression dan Random Forest.
+### Insight
+- Logistic Regression unggul dalam mendeteksi karyawan yang benar-benar berisiko keluar (Recall 0.7500), serta memiliki F1-Score (0.4909) dan ROC-AUC (0.8127) tertinggi. Model ini cocok untuk skenario early warning HR di mana biaya melewatkan karyawan yang akan resign (false negative) lebih tinggi daripada menindaklanjuti peringatan keliru (false positive).
+- Random Forest unggul pada Accuracy (0.8679) dan Precision (0.7857) sehingga prediksi positifnya sangat tajam, tetapi Recall-nya rendah (0.3056). Model ini tetap sangat berguna untuk melihat kontribusi non-linear (feature importance).
 
-### Perbandingan Metrik Evaluasi pada Data Uji
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Logistic Regression | 0,7406 | 0,3733 | **0,7778** | **0,5045** | **0,8038** |
-| Random Forest | **0,8632** | **0,7692** | 0,2778 | 0,4082 | 0,7950 |
+## Conclusion
+- Tingkat Attrition Peran Pekerjaan: Berdasarkan agregasi EDA terhadap rata-rata attrition perusahaan (16,9%), peran pekerjaan dengan tingkat attrition tertinggi adalah Sales Representative (43,1%), diikuti oleh Laboratory Technician (26,1%), dan Human Resources (20,0%). Sebaliknya, level pimpinan seperti Research Director (3,2%), Manager (6,3%), dan Manufacturing Director (6,5%) memiliki tingkat retensi yang sangat baik.
+- Pendekatan Bebas Data Leakage: Pemisahan train-test split sebelum imputation, scaling, dan encoding di dalam Pipeline menghasilkan evaluasi model yang valid dan realistis untuk implementasi bisnis.
+- Model Terbaik untuk Retensi HR: Untuk tujuan deteksi dini karyawan berisiko resign, Logistic Regression lebih direkomendasikan karena mampu menangkap 75% kasus attrition (Recall = 0.7500, ROC-AUC = 0.8127), sementara Random Forest melengkapi analisis dengan daftar Top 10 fitur paling berpengaruh untuk visualisasi di dashboard.
 
-### Classification Report (Random Forest)
-| Kelas | Precision | Recall | F1-Score | Support |
-|---|:---:|:---:|:---:|:---:|
-| Bertahan (0) | 0,87 | 0,98 | 0,92 | 176 |
-| Keluar (1) | 0,77 | 0,28 | 0,41 | 36 |
-| **Accuracy** | | | **0,86** | **212** |
-| **Macro Average** | **0,82** | **0,63** | **0,67** | **212** |
-| **Weighted Average** | **0,85** | **0,86** | **0,84** | **212** |
-
-## Analisis Hasil Model
-
-- Logistic Regression unggul pada metrik Recall (0,7778), F1-Score (0,5045), dan ROC-AUC (0,8038). Dalam konteks bisnis HR untuk mendeteksi dini karyawan yang berisiko resign, recall yang tinggi sangat penting karena meminimalkan false negative (karyawan yang sebenarnya akan keluar tetapi gagal terdeteksi oleh sistem).
-- Random Forest unggul pada Accuracy (0,8632) dan Precision (0,7692), namun memiliki recall kelas keluar yang rendah (0,2778 — hanya mendeteksi sekitar 28% karyawan yang benar-benar keluar). Model ini cenderung konservatif sehingga cocok digunakan jika perusahaan hanya ingin melakukan intervensi pada kandidat dengan keyakinan tinggi.
-
-### Top 10 Faktor Paling Berpengaruh terhadap Attrition
-
-Berdasarkan nilai feature importance dari model Random Forest: 
-![image](feature_importance_top10.png)
-
-Faktor teratas yang konsisten muncul baik di uji statistik bivariat maupun feature importance adalah OverTime, MonthlyIncome, Age, DistanceFromHome, dan YearsAtCompany.
 
 ## Rekomendasi Action Items
-
 Untuk menekan angka attrition dari 16,92% ke level yang lebih sehat, berikut beberapa action items berbasis data yang dapat diterapkan oleh Jaya Jaya Maju:
 
 ### Pengendalian Beban Lembur (OverTime) & Peningkatan Work-Life Balance
