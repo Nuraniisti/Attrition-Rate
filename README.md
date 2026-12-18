@@ -69,13 +69,13 @@ Cakupan Proyek
 ## Setuo Environment
 Proyek ini dikembangkan menggunakan Google Colab (Python 3). Untuk menjalankan notebook secara lokal, menggunakan perintah berikut:
 
-| # Buat virtual environment (opsional)
+# Buat virtual environment (opsional)
 python -m venv venv
 source venv/bin/activate  # macOS/Linux
 # venv\Scripts\activate   # Windows
 
 # Install library yang dibutuhkan
-pip install pandas numpy matplotlib seaborn scikit-learn |
+pip install pandas numpy matplotlib seaborn scikit-learn
 
 Jalankan notebook dari awal hingga akhir (urutan: Load Data → EDA Berbasis Agregasi → Preprocessing & Pipeline → Modeling & Evaluasi → Ekspor CSV untuk Looker Studio).
 
